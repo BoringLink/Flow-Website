@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en" class="lang-en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Support — Flow</title>
+  <meta name="description" content="Flow Support Center: Apple Shortcuts automation setup, iCloud Sync, Custom Payday Cycle, Local & Cloud AI configuration, and direct contact." />
+  <link rel="icon" type="image/png" href="assets/app-icon.png" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="site.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/app-icon.png" alt="Flow App Icon" />
+        <span>Flow</span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html"><span class="en">Overview</span><span class="zh">概览</span></a>
+        <a class="active" href="support.html"><span class="en">Support</span><span class="zh">帮助与支持</span></a>
+        <a href="privacy.html"><span class="en">Privacy</span><span class="zh">隐私政策</span></a>
+        <a href="terms.html"><span class="en">Terms</span><span class="zh">条款与许可</span></a>
+      </nav>
+      <div class="controls">
+        <button id="lang-toggle" class="pill-btn" type="button">简体中文</button>
+        <button id="theme-toggle" class="pill-btn" type="button" aria-label="Toggle theme">☀︎</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container-narrow">
+    <div class="doc-header">
+      <h1>
+        <span class="en">Support &amp; FAQ</span>
+        <span class="zh">帮助与支持</span>
+      </h1>
+      <p class="doc-meta">
+        <span class="en">Need help with Flow? Email us anytime at <a href="mailto:boringlink@outlook.com?subject=Flow%20Support">boringlink@outlook.com</a>.</span>
+        <span class="zh">使用 Flow 时遇到任何问题，欢迎随时发邮件至 <a href="mailto:boringlink@outlook.com?subject=Flow%20Support">boringlink@outlook.com</a>。</span>
+      </p>
+    </div>
+
+    <section class="doc-section">
+      <h2>
+        <span class="en">Direct Contact</span>
+        <span class="zh">联系开发者</span>
+      </h2>
+      <p style="margin-bottom: 14px;">
+        <span class="en">We personally read every message and typically respond within 1–2 business days. Please include your iOS version and a short description of the issue or feedback.</span>
+        <span class="zh">每封邮件都会由开发者亲自阅读，通常在 1–2 个工作日内回复。来信时请附上您的 iOS 系统版本及简要说明或建议。</span>
+      </p>
+      <a class="btn-primary" href="mailto:boringlink@outlook.com?subject=Flow%20Support">
+        <span class="en">Email boringlink@outlook.com</span>
+        <span class="zh">发送邮件至 boringlink@outlook.com</span>
+      </a>
+    </section>
+
+    <section class="doc-section">
+      <h2>
+        <span class="en">Frequently Asked Questions</span>
+        <span class="zh">常见问题</span>
+      </h2>
+
+      <div class="faq-item">
+        <h3>
+          <span class="en">How do I set up Action Button or Back Tap screenshot bookkeeping?</span>
+          <span class="zh">如何将截屏记账绑定到 iPhone 操作按钮或轻点背面？</span>
+        </h3>
+        <p>
+          <span class="en">Open Flow → tap the top-left iCloud icon on Overview → tap <strong>Install "Quick Bookkeeping" Shortcut</strong> to add it in Apple Shortcuts. Then open iOS Settings → <strong>Action Button → Shortcut</strong> (or <strong>Accessibility → Touch → Back Tap</strong>) and select <strong>Quick Bookkeeping</strong>.</span>
+          <span class="zh">打开 Flow → 点击概览页左上角云朵图标 → 点击<strong>安装「快速记账」快捷指令</strong>完成添加。随后在 iOS 设置中进入<strong>操作按钮 → 快捷指令</strong>（或<strong>辅助功能 → 触控 → 轻点背面</strong>）选择<strong>快速记账</strong>即可。</span>
+        </p>
+      </div>
+
+      <div class="faq-item">
+        <h3>
+          <span class="en">How do I align budgets with my actual payday?</span>
+          <span class="zh">如何设置每月的发薪日作为预算起算日？</span>
+        </h3>
+        <p>
+          <span class="en">Open <strong>Settings → Currency &amp; Data → Payday / Budget Start Day</strong> and choose any day from the 1st to the 28th. Overview Position, Month-End Forecast, Cap Pacing, Purchase Simulator, and Lock Screen "Safe Today" widgets update automatically.</span>
+          <span class="zh">前往<strong>设置 → 货币与数据 → 每月发薪日 / 预算起算日</strong>，选择每月 1 日至 28 日任意一天，本月结余、月末预测、预算节奏、消费冷静器及锁屏「今日可花」小组件将自动同步校准。</span>
+        </p>
+      </div>
+
+      <div class="faq-item">
+        <h3>
+          <span class="en">Does Flow require a cloud AI API key or internet connection?</span>
+          <span class="zh">Flow 需要联网或配置云端 API 密钥才能使用吗？</span>
+        </h3>
+        <p>
+          <span class="en">No. Core bookkeeping, analytics, cards, cool-off simulation, and Local Core AI work completely offline on your iPhone. Optional on-device open-weight LLMs can be downloaded in Settings, or you may connect your own Cloud AI endpoint with explicit, revocable consent.</span>
+          <span class="zh">不需要。核心记账、分析、卡包、消费冷静器与内置本地引擎均可完全离线运行。您也可以在「设置」中一键下载端侧大模型包，或按需接入自定义云端接口（支持随时撤回授权）。</span>
+        </p>
+      </div>
+
+      <div class="faq-item">
+        <h3>
+          <span class="en">How does iCloud Sync work?</span>
+          <span class="zh">iCloud 同步是如何工作的？</span>
+        </h3>
+        <p>
+          <span class="en">When you are signed in to iCloud in iOS Settings with iCloud Drive enabled for Flow, your ledgers, transactions, categories, and cards sync privately through Apple's private CloudKit database across your Apple devices.</span>
+          <span class="zh">当您在系统设置中登录 iCloud 并允许 Flow 使用 iCloud 时，账本、流水、分类与卡包会通过 Apple 私有 CloudKit 数据库在您的 Apple 设备间私密同步。</span>
+        </p>
+      </div>
+
+      <div class="faq-item">
+        <h3>
+          <span class="en">How do I export my data or permanently erase everything?</span>
+          <span class="zh">如何导出账单数据或永久清除全部个人记录？</span>
+        </h3>
+        <p>
+          <span class="en">Go to <strong>Settings → Currency &amp; Data → Export Statement (CSV)</strong> to export your records (or export Tax-Deductible CSV directly from any Business ledger in Analytics). To permanently delete all records and local profile credentials, open <strong>Settings → Profile → Delete Account &amp; Erase All Data</strong>.</span>
+          <span class="zh">在<strong>设置 → 货币与数据 → 导出账单 (CSV)</strong>可随时导出完整记录（工作账本支持在分析页单独导出税前抵扣 CSV）。如需永久删除全部数据与本地凭证，请前往<strong>设置 → 个人档案 → 删除账户并清除全部数据</strong>。</span>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>© 2026 Flow · <a href="mailto:boringlink@outlook.com">boringlink@outlook.com</a></div>
+      <div class="footer-links">
+        <a href="index.html"><span class="en">Overview</span><span class="zh">首页</span></a>
+        <a href="privacy.html"><span class="en">Privacy Policy</span><span class="zh">隐私政策</span></a>
+        <a href="terms.html"><span class="en">Terms &amp; Licenses</span><span class="zh">服务条款与开源许可</span></a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

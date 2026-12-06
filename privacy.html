@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en" class="lang-en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Privacy Policy — Flow</title>
+  <meta name="description" content="Flow Privacy Policy: local-first architecture, zero tracking, hardware Keychain credentials, explicit revocable third-party Cloud AI consent, and full data erasure." />
+  <link rel="icon" type="image/png" href="assets/app-icon.png" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="site.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/app-icon.png" alt="Flow App Icon" />
+        <span>Flow</span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html"><span class="en">Overview</span><span class="zh">概览</span></a>
+        <a href="support.html"><span class="en">Support</span><span class="zh">帮助与支持</span></a>
+        <a class="active" href="privacy.html"><span class="en">Privacy</span><span class="zh">隐私政策</span></a>
+        <a href="terms.html"><span class="en">Terms</span><span class="zh">条款与许可</span></a>
+      </nav>
+      <div class="controls">
+        <button id="lang-toggle" class="pill-btn" type="button">简体中文</button>
+        <button id="theme-toggle" class="pill-btn" type="button" aria-label="Toggle theme">☀︎</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container-narrow">
+    <div class="doc-header">
+      <h1>
+        <span class="en">Privacy Policy</span>
+        <span class="zh">隐私政策</span>
+      </h1>
+      <p class="doc-meta">
+        <span class="en">Effective Date: December 6, 2026 · Contact: <a href="mailto:boringlink@outlook.com">boringlink@outlook.com</a></span>
+        <span class="zh">生效日期：2026 年 12 月 6 日 · 联系方式：<a href="mailto:boringlink@outlook.com">boringlink@outlook.com</a></span>
+      </p>
+    </div>
+
+    <section class="doc-section">
+      <h2>
+        <span class="en">1. Local-First Privacy &amp; Zero Tracking</span>
+        <span class="zh">1. 本地优先与零追踪原则</span>
+      </h2>
+      <p>
+        <span class="en">Flow stores your transactions, ledgers, cards, payment platforms, categories, cool-off wishlist items, and receipt thumbnails locally on your iPhone and, if enabled by you, in your private Apple iCloud container. Flow does not operate developer backend servers, advertising networks, behavioral trackers, or third-party analytics SDKs.</span>
+        <span class="zh">Flow 将您的收支明细、多账本、卡片与支付平台、分类、冷静清单及小票图片保存在您的 iPhone 本地，并在您开启同步时存储于您的个人 Apple iCloud 私有空间。Flow 不运营开发者后台服务器，不集成任何广告网络、行为追踪或第三方统计 SDK。</span>
+      </p>
+    </section>
+
+    <section class="doc-section">
+      <h2>
+        <span class="en">2. On-Device Credential Protection</span>
+        <span class="zh">2. 本机凭证加密保护</span>
+      </h2>
+      <p>
+        <span class="en">Your Cloud AI API keys and optional local profile credentials are encrypted on-device using Apple's hardware-backed Keychain and are never transmitted to Flow's developer.</span>
+        <span class="zh">您的云端 AI 密钥与可选本地账户凭证均通过 Apple 系统级硬件钥匙串加密存储，绝不会上传至 Flow 开发者。</span>
+      </p>
+    </section>
+
+    <section class="doc-section">
+      <h2>
+        <span class="en">3. Third-Party Cloud AI Data Sharing (Optional BYOK)</span>
+        <span class="zh">3. 第三方云端 AI 数据共享（可选自配接口）</span>
+      </h2>
+      <p>
+        <span class="en">When you use Local Core, all prompts and financial summaries remain strictly on your device. If you choose to configure a third-party Cloud AI provider in Settings, Flow asks for your explicit permission before sending any data. Once permitted, prompts, active ledger summaries, statement import header samples, and (for Vision-enabled models only) attached receipt images are sent directly from your iPhone to the endpoint you configured under your own API key and that provider's privacy terms. You may withdraw consent at any time in Settings.</span>
+        <span class="zh">使用「本地引擎」时，所有对话与账本摘要均完全在设备本地处理。若您在「设置」中自行配置第三方云端 AI 服务商，Flow 会在首次传输前征得您的明确同意。授权后，对话文本、当前账本摘要、账单导入表头样例以及（仅当模型开启视觉能力时）所选小票图片将由本机直连您指定的接口地址，并受该服务商隐私条款约束。您可随时在「设置」中撤回授权。</span>
+      </p>
+    </section>
+
+    <section class="doc-section">
+      <h2>
+        <span class="en">4. Optional On-Device Model Downloads</span>
+        <span class="zh">4. 可选端侧模型下载</span>
+      </h2>
+      <p>
+        <span class="en">Downloading optional open-weight GGUF models connects directly to Hugging Face or ModelScope to fetch model weight files. Downloaded weights are stored locally and excluded from iCloud Backup; no ledger data is sent during model downloads.</span>
+        <span class="zh">下载可选端侧 GGUF 模型包时，本机仅直接连接 Hugging Face 或 ModelScope 获取模型权重文件。模型文件存储在本地且不计入 iCloud 备份，下载过程不会上传任何账本数据。</span>
+      </p>
+    </section>
+
+    <section class="doc-section">
+      <h2>
+        <span class="en">5. Permissions Explained</span>
+        <span class="zh">5. 系统权限说明</span>
+      </h2>
+      <ul>
+        <li>
+          <span class="en"><strong>Camera &amp; Photos:</strong> Used solely when you scan a receipt or select screenshots/card artwork. Processing stays on-device unless you explicitly send images to your own configured Vision Cloud AI provider.</span>
+          <span class="zh"><strong>相机与相册：</strong>仅在您扫描小票、选取账单截图或自定义卡面图片时使用。图片默认在本地处理，除非您已显式授权并选用自定义视觉云端模型。</span>
+        </li>
+        <li>
+          <span class="en"><strong>NFC:</strong> Used strictly to read compatible physical transit cards (FeliCa / T-Union) and NFC tags to sync balances and log rides.</span>
+          <span class="zh"><strong>NFC：</strong>仅用于读取支持的实体交通卡（如交通联合、FeliCa）与 NFC 标签以同步余额和一键记账。</span>
+        </li>
+        <li>
+          <span class="en"><strong>Face ID &amp; Notifications:</strong> Optional local lock for your profile and local reminders for scheduled bills, cap alerts, and 48-hour cool-off checks.</span>
+          <span class="zh"><strong>面容 ID 与通知：</strong>用于可选的本机档案保护，以及周期账单、预算预警与 48 小时冷静清单本地提醒。</span>
+        </li>
+      </ul>
+    </section>
+
+    <section class="doc-section">
+      <h2>
+        <span class="en">6. Your Rights (GDPR, CCPA, PIPL) &amp; Permanent Erasure</span>
+        <span class="zh">6. 您的数据权利（GDPR / CCPA / PIPL）与永久删除</span>
+      </h2>
+      <p>
+        <span class="en">You have full control over your records: you can export your complete or tax-scoped ledgers to CSV, withdraw Cloud AI data-sharing consent, or permanently erase all ledger data, cool-off items, and account credentials at any time from Settings. For privacy inquiries, contact <a href="mailto:boringlink@outlook.com">boringlink@outlook.com</a>.</span>
+        <span class="zh">您对个人数据享有完全控制权：可随时在「设置」中导出完整或税务分类 CSV 账单、撤回云端 AI 共享授权，或一键永久清除全部账本记录、冷静清单与账户凭证。如有隐私问题，请联系 <a href="mailto:boringlink@outlook.com">boringlink@outlook.com</a>。</span>
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>© 2026 Flow · <a href="mailto:boringlink@outlook.com">boringlink@outlook.com</a></div>
+      <div class="footer-links">
+        <a href="index.html"><span class="en">Overview</span><span class="zh">首页</span></a>
+        <a href="support.html"><span class="en">Support</span><span class="zh">帮助与支持</span></a>
+        <a href="terms.html"><span class="en">Terms &amp; Licenses</span><span class="zh">服务条款与开源许可</span></a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
