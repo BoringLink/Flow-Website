@@ -33,7 +33,7 @@
     const imgs = document.querySelectorAll("img[data-screen]");
     imgs.forEach(function (img) {
       const screen = img.getAttribute("data-screen");
-      const nextSrc = "assets/screens/" + lang + "/" + theme + "/" + screen + ".jpg";
+      const nextSrc = "assets/screens/" + lang + "/" + theme + "/" + screen + ".webp";
       if (img.getAttribute("src") !== nextSrc) {
         img.setAttribute("src", nextSrc);
       }
@@ -64,7 +64,7 @@
     }
     const btn = document.getElementById("theme-toggle");
     if (btn) {
-      btn.textContent = effectiveTheme() === "dark" ? "☀︎" : "☾";
+      btn.textContent = effectiveTheme() === "dark" ? "Light" : "Dark";
     }
     syncThemeAndLangImages();
   }

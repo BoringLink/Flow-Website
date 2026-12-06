@@ -4,482 +4,502 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Flow — Calm Local-First Ledger for iPhone</title>
-  <meta name="description" content="Flow is a calm, local-first personal and business ledger for iPhone featuring pre-purchase cool-off simulation, on-device AI, Shortcuts automation, Titanium Card Pack, and privacy-first monthly recaps." />
+  <meta name="description" content="Flow is a calm, local-first personal and business ledger for iPhone featuring on-device AI bookkeeping, Apple Shortcuts automation, 48-hour cool-off purchase simulation, Titanium Card Pack, and privacy-first monthly recaps." />
   <link rel="icon" type="image/png" href="assets/app-icon.png" />
   <link rel="stylesheet" href="styles.css" />
   <script src="site.js"></script>
 </head>
 <body>
-  <header class="site-header">
-    <div class="nav-inner">
+  <!-- Tier 1: Global Nav (44px) -->
+  <header class="global-nav">
+    <div class="global-nav-inner">
       <a class="brand" href="index.html">
         <img src="assets/app-icon.png" alt="Flow App Icon" />
         <span>Flow</span>
       </a>
-      <nav class="nav-links">
+      <nav class="global-links">
         <a class="active" href="index.html"><span class="en">Overview</span><span class="zh">概览</span></a>
-        <a href="#features"><span class="en">Features</span><span class="zh">核心功能</span></a>
-        <a href="support.html"><span class="en">Support</span><span class="zh">帮助与支持</span></a>
-        <a href="privacy.html"><span class="en">Privacy</span><span class="zh">隐私政策</span></a>
-        <a href="terms.html"><span class="en">Terms</span><span class="zh">条款与许可</span></a>
+        <a href="support.html"><span class="en">Support</span><span class="zh">帮助</span></a>
+        <a href="privacy.html"><span class="en">Privacy</span><span class="zh">隐私</span></a>
+        <a href="terms.html"><span class="en">Terms</span><span class="zh">条款</span></a>
       </nav>
-      <div class="controls">
-        <a class="appstore-btn appstore-btn-compact hide-mobile" href="#download" data-appstore-trigger>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.79-.96 2.84 1.04.08 2.08-.52 2.72-1.3z"/></svg>
-          <span class="as-main"><span class="en">App Store</span><span class="zh">App Store</span></span>
-        </a>
-        <button id="lang-toggle" class="pill-btn" type="button">简体中文</button>
-        <button id="theme-toggle" class="pill-btn" type="button" aria-label="Toggle Dark or Light theme">☀︎</button>
+      <div class="nav-controls">
+        <button id="lang-toggle" class="utility-btn" type="button">简体中文</button>
+        <button id="theme-toggle" class="utility-btn" type="button" aria-label="Toggle theme">Light</button>
       </div>
     </div>
   </header>
 
-  <main class="container">
-    <!-- Hero -->
-    <section class="hero">
-      <img class="hero-icon" src="assets/app-icon.png" alt="Flow App Icon" />
-      <div class="eyebrow">
-        <span class="eyebrow-dot"></span>
-        <span class="en">LOCAL-FIRST LEDGER FOR IPHONE · DARK &amp; WARM PAPER LIGHT</span>
-        <span class="zh">本地优先的 IPHONE 冷静账本 · 曜石暗色与暖纸浅色</span>
+  <!-- Tier 2: Frosted Product Sub-Nav (52px) -->
+  <nav class="sub-nav" aria-label="Flow sections">
+    <div class="sub-nav-inner">
+      <div class="sub-nav-title">Flow</div>
+      <div class="sub-nav-links">
+        <a href="#ai"><span class="en">AI Copilot</span><span class="zh">AI 记账</span></a>
+        <a href="#shortcuts"><span class="en">Shortcuts</span><span class="zh">快捷指令</span></a>
+        <a href="#cooloff"><span class="en">Cool-Off</span><span class="zh">冷静器</span></a>
+        <a href="#cashflow"><span class="en">Cashflow</span><span class="zh">现金流</span></a>
+        <a href="#cards-recap"><span class="en">Cards &amp; Recap</span><span class="zh">卡包与海报</span></a>
+        <a href="#multiledger"><span class="en">Multi-Ledger</span><span class="zh">多账本</span></a>
       </div>
-      <h1>
-        <span class="en">Keep your books quiet.</span>
-        <span class="zh">记账，本该安静克制。</span>
-      </h1>
-      <p class="lead">
-        <span class="en">A native personal and business ledger for iPhone — built for instant capture, calm pre-purchase clarity, private on-device AI, and zero-tracking peace of mind.</span>
-        <span class="zh">专为 iPhone 原生打造的个人与工作室账本——兼顾无感快记、下单前冷静测算、本地优先 AI 与零追踪隐私保护。</span>
-      </p>
+      <a class="btn-blue-pill sm" href="#download" data-appstore-trigger>
+        <span class="en">App Store</span>
+        <span class="zh">前往下载</span>
+      </a>
+    </div>
+  </nav>
 
-      <div class="hero-actions" id="download">
-        <a class="appstore-btn" href="#download" data-appstore-trigger>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.79-.96 2.84 1.04.08 2.08-.52 2.72-1.3z"/></svg>
-          <span class="as-text">
-            <span class="as-sub"><span class="en">Download on the</span><span class="zh">前往下载</span></span>
-            <span class="as-main">App Store</span>
-          </span>
-        </a>
-        <a class="btn-secondary" href="#features">
-          <span class="en">Explore Core Features ↓</span>
-          <span class="zh">探索核心功能 ↓</span>
-        </a>
-      </div>
-
-      <div class="quick-jump">
-        <a href="#cashflow"><span class="en">Cashflow &amp; Payday</span><span class="zh">全景现金流</span></a>
-        <a href="#cooloff"><span class="en">48h Cool-Off</span><span class="zh">消费冷静器</span></a>
-        <a href="#ai"><span class="en">Local-First AI</span><span class="zh">本地优先 AI</span></a>
-        <a href="#automation"><span class="en">Shortcuts &amp; Sync</span><span class="zh">快捷指令</span></a>
-        <a href="#cards"><span class="en">Titanium Cards</span><span class="zh">随行卡包</span></a>
-        <a href="#recap"><span class="en">Recap Poster</span><span class="zh">杂志海报</span></a>
-        <a href="#multiledger"><span class="en">Multi-Ledger</span><span class="zh">多账本分账</span></a>
-      </div>
-    </section>
-
-    <!-- Theme-Matched Hero Triptych -->
-    <section class="hero-triptych" aria-label="Flow App Preview">
-      <img class="phone-shot shot-side" data-screen="afford" src="assets/screens/en/dark/afford.jpg" data-alt-en="Can I Afford It purchase simulator" data-alt-zh="买得起吗消费冷静器" alt="Can I Afford It purchase simulator" loading="eager" />
-      <img class="phone-shot shot-center" data-screen="overview" src="assets/screens/en/dark/overview.jpg" data-alt-en="Flow Overview cashflow dashboard" data-alt-zh="Flow 全景现金流概览" alt="Flow Overview cashflow dashboard" loading="eager" />
-      <img class="phone-shot shot-side" data-screen="cards" src="assets/screens/en/dark/cards.jpg" data-alt-en="Titanium Card Pack and NFC transit cards" data-alt-zh="钛金属随行卡包与 NFC 交通卡" alt="Titanium Card Pack and NFC transit cards" loading="eager" />
-    </section>
-
-    <div id="features"></div>
-
-    <!-- Section 1: Cashflow & Payday -->
-    <section class="feature-showcase" id="cashflow">
-      <div class="feature-copy">
-        <div class="section-num">
-          <span>01</span><span>·</span>
-          <span class="en">EXECUTIVE CASHFLOW &amp; PAYDAY CYCLE</span>
-          <span class="zh">全景现金流与自定义发薪日</span>
-        </div>
-        <h2>
-          <span class="en">Know where your month stands in one glance.</span>
-          <span class="zh">本月结余与月末预测，一眼掌控全局。</span>
-        </h2>
-        <p class="feature-lead">
-          <span class="en">Switch seamlessly between live Position, Month-End Forecast after scheduled bills, and Transit balances — all calibrated to your real payday cycle rather than a rigid calendar month.</span>
-          <span class="zh">在「本月结余」「月末预测」与「交通卡」视图间丝滑切换，结合真实发薪日周期计算每日安全可花额度，彻底告别月底焦虑。</span>
+  <main>
+    <!-- Hero Gallery -->
+    <section class="hero-band">
+      <div class="band-inner">
+        <img class="hero-icon" src="assets/app-icon.png" alt="Flow App Icon" />
+        <p class="hero-eyebrow">
+          <span class="en">iPhone · Local-First AI · Apple Shortcuts</span>
+          <span class="zh">iPhone 原生 · 本地优先 AI · Apple 快捷指令</span>
         </p>
-        <ul class="feature-points">
-          <li>
-            <span class="pt-dot"></span>
-            <div>
-              <span class="en"><strong>Custom Payday Start Day (1st–28th):</strong> Align Position, Month-End Forecast, Cap Pacing, and widgets with the exact day you get paid.</span>
-              <span class="zh"><strong>自定义发薪起算日（1–28 日）：</strong>让本月结余、预算节奏与小组件严丝合缝贴合你的真实发薪节奏。</span>
-            </div>
-          </li>
-          <li>
-            <span class="pt-dot mint"></span>
-            <div>
-              <span class="en"><strong>Searchable Cap Pacing:</strong> Calendar-needle progress tracks surface hot categories immediately, with an instant searchable directory for all budget caps.</span>
-              <span class="zh"><strong>标线式预算节奏看板：</strong>以今日时间标线直观对比分类消耗速度，支持一键检索全部预算项。</span>
-            </div>
-          </li>
-          <li>
-            <span class="pt-dot"></span>
-            <div>
-              <span class="en"><strong>Lock Screen &amp; Control Center:</strong> Glance at your <em>Safe Today</em> allowance right on the Lock Screen or jump straight into Quick Log from Control Center.</span>
-              <span class="zh"><strong>锁屏「今日可花」与控制中心快记：</strong>抬眼即知今日安全额度，下拉控制中心一键直达记账键盘。</span>
-            </div>
-          </li>
-        </ul>
-      </div>
-      <div class="feature-media">
-        <img class="phone-shot" data-screen="overview" src="assets/screens/en/dark/overview.jpg" data-alt-en="Flow Overview showing Position, Daily Safe spend, and Cap Pacing" data-alt-zh="Flow 概览页展示本月结余、日均可用与预算节奏" alt="Flow Overview" loading="lazy" />
-      </div>
-    </section>
-
-    <!-- Section 2: Can I Afford It? 48h Cool-Off -->
-    <section class="feature-showcase reverse" id="cooloff">
-      <div class="feature-copy">
-        <div class="section-num">
-          <span>02</span><span>·</span>
-          <span class="en">PRE-PURCHASE CLARITY</span>
-          <span class="zh">3 秒消费冷静模拟器</span>
-        </div>
-        <h2>
-          <span class="en">Check before you spend — not after.</span>
-          <span class="zh">下单前先算清楚，让冲动冷静 48 小时。</span>
-        </h2>
-        <p class="feature-lead">
-          <span class="en">Most trackers only record regret after money leaves your account. Flow's "Can I Afford It?" simulator runs real math in three seconds before you tap Buy.</span>
-          <span class="zh">传统记账只能在花完钱后复盘懊悔。Flow 内置「买得起吗？」冷静模拟器，在付款前 3 秒用真实数据帮你做出从容决定。</span>
+        <h1>
+          <span class="en">Keep your books quiet.</span>
+          <span class="zh">记账，本该安静克制。</span>
+        </h1>
+        <p class="hero-lead">
+          <span class="en">Snap a receipt, tap your Action Button, or check a purchase in three seconds. A private personal and business ledger designed natively for iPhone.</span>
+          <span class="zh">拍张照、按一下操作按钮，或在下单前 3 秒测算影响。专为 iPhone 原生打造的本地私密个人与工作室账本。</span>
         </p>
-        <ul class="feature-points">
-          <li>
-            <span class="pt-dot mint"></span>
-            <div>
-              <span class="en"><strong>Live Forecast &amp; Cap Preview:</strong> Instantly see how an item shifts your Month-End Forecast, how many days of Safe Daily Spend it consumes, and whether your category cap stays green.</span>
-              <span class="zh"><strong>月末影响与预算实时预览：</strong>输入金额即刻看到月末结余变化、占用的日均可用天数以及对应分类预算进度变化。</span>
-            </div>
-          </li>
-          <li>
-            <span class="pt-dot"></span>
-            <div>
-              <span class="en"><strong>48-Hour Cool-Off Queue:</strong> Tap <em>Pause 48 Hours</em> to schedule a calm local check-in reminder instead of buying on impulse.</span>
-              <span class="zh"><strong>48 小时冷静清单：</strong>犹豫时一键暂停 48 小时并设置本地提醒，冷静期满后再决定买或放弃。</span>
-            </div>
-          </li>
-          <li>
-            <span class="pt-dot mint"></span>
-            <div>
-              <span class="en"><strong>Saved by Pausing Counter:</strong> Mark skipped items and watch your cumulative protected savings grow month over month.</span>
-              <span class="zh"><strong>「冷静已省」累计激励：</strong>每次选择「不买了」，系统自动累计省下的金额，让克制看得见。</span>
-            </div>
-          </li>
-        </ul>
-      </div>
-      <div class="feature-media">
-        <img class="phone-shot" data-screen="afford" src="assets/screens/en/dark/afford.jpg" data-alt-en="Can I Afford It simulator previewing month-end impact and 48-hour cool-off queue" data-alt-zh="买得起吗消费冷静器与 48 小时冷静清单" alt="Can I Afford It simulator" loading="lazy" />
-      </div>
-    </section>
 
-    <!-- Section 3: Local-First AI Copilot -->
-    <section class="feature-showcase" id="ai">
-      <div class="feature-copy">
-        <div class="section-num">
-          <span>03</span><span>·</span>
-          <span class="en">LOCAL-FIRST AI COPILOT</span>
-          <span class="zh">本地优先 AI 记账助手</span>
+        <div class="cta-row" id="download">
+          <a class="appstore-pill" href="#download" data-appstore-trigger>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.79-.96 2.84 1.04.08 2.08-.52 2.72-1.3z"/></svg>
+            <span class="as-lines">
+              <span class="as-kicker"><span class="en">Download on the</span><span class="zh">在 App Store 下载</span></span>
+              <span class="as-label">App Store</span>
+            </span>
+          </a>
+          <a class="btn-outline-pill" href="#ai">
+            <span class="en">Explore AI &amp; Shortcuts</span>
+            <span class="zh">查看 AI 与快捷指令</span>
+          </a>
         </div>
-        <h2>
-          <span class="en">Snap a receipt or send a sentence — logged.</span>
-          <span class="zh">拍张照，聊一句，自动分账入库。</span>
-        </h2>
-        <p class="feature-lead">
-          <span class="en">Chat naturally to record multiple entries at once, route expenses across Personal and Business ledgers, edit mistakes, or ask for an instant cashflow audit — always with one-tap confirmation.</span>
-          <span class="zh">像发消息一样一句话记录多笔消费、修改金额或分析消费节奏。AI 自动识别商户、卡片、分类与税前抵扣标签，一键确认即可入账。</span>
-        </p>
-        <ul class="feature-points">
-          <li>
-            <span class="pt-dot"></span>
-            <div>
-              <span class="en"><strong>100% Offline Local Core:</strong> Works right out of the box with built-in deterministic parsing plus optional downloadable on-device open-weight LLMs (zero API cost, excluded from iCloud Backup).</span>
-              <span class="zh"><strong>端侧完全离线运行：</strong>内置极低功耗规则引擎，并支持一键下载端侧开源大模型（零 API 费用，数据不出手机）。</span>
-            </div>
-          </li>
-          <li>
-            <span class="pt-dot mint"></span>
-            <div>
-              <span class="en"><strong>Bring Your Own Cloud AI (Optional):</strong> Connect your own API provider and Vision models with explicit, revocable data-sharing consent and hardware Keychain key storage.</span>
-              <span class="zh"><strong>支持自定义云端模型（可选）：</strong>按需配置自有接口与视觉识图模型，密钥存于硬件钥匙串，首次发送前需显式授权并可随时撤回。</span>
-            </div>
-          </li>
-          <li>
-            <span class="pt-dot"></span>
-            <div>
-              <span class="en"><strong>Smart Multi-Ledger Routing:</strong> Split personal coffee and tax-deductible studio software from a single prompt automatically.</span>
-              <span class="zh"><strong>跨账本智能分流：</strong>同一句话里的个人咖啡与工作室软件订阅，自动路由至对应账本并打好抵扣标签。</span>
-            </div>
-          </li>
-        </ul>
-      </div>
-      <div class="feature-media">
-        <img class="phone-shot" data-screen="ai" src="assets/screens/en/dark/ai.jpg" data-alt-en="Flow AI Copilot extracting multi-ledger entries with one-tap confirmation" data-alt-zh="Flow AI 助手多账本智能记账与一键确认" alt="Flow AI Copilot" loading="lazy" />
-      </div>
-    </section>
 
-    <!-- Section 4: Apple Shortcuts & iCloud Sync -->
-    <section class="feature-showcase reverse" id="automation">
-      <div class="feature-copy">
-        <div class="section-num">
-          <span>04</span><span>·</span>
-          <span class="en">IPHONE AUTOMATION &amp; ICLOUD SYNC</span>
-          <span class="zh">深度融入 IPHONE 快捷自动化</span>
+        <!-- Level 3-Phone Hero Showcase (AI · Overview · Shortcuts) -->
+        <div class="hero-trio" aria-label="Flow core screens preview">
+          <figure class="hero-trio-item">
+            <div class="phone-frame">
+              <img data-screen="ai" src="assets/screens/en/dark/ai.webp" width="1020" height="2216" data-alt-en="Flow AI Copilot extracting multi-ledger entries" data-alt-zh="Flow AI 助手自然语言分账记账" alt="Flow AI Copilot" loading="eager" decoding="async" />
+            </div>
+            <figcaption>
+              <div class="trio-caption"><span class="en">Local-First AI Copilot</span><span class="zh">本地优先 AI 助手</span></div>
+              <div class="trio-sub"><span class="en">Snap, chat, and route across ledgers.</span><span class="zh">识图与对话记账，自动分流账本。</span></div>
+            </figcaption>
+          </figure>
+
+          <figure class="hero-trio-item">
+            <div class="phone-frame">
+              <img data-screen="overview" src="assets/screens/en/dark/overview.webp" width="1020" height="2216" data-alt-en="Flow Overview showing Position, Daily Safe spend, and Cap Pacing" data-alt-zh="Flow 概览页展示本月结余、日均可用与预算节奏" alt="Flow Overview" loading="eager" decoding="async" />
+            </div>
+            <figcaption>
+              <div class="trio-caption"><span class="en">Executive Cashflow</span><span class="zh">全景现金流中枢</span></div>
+              <div class="trio-sub"><span class="en">Position, forecast, and custom payday.</span><span class="zh">本月结余、月末预测与发薪日校准。</span></div>
+            </figcaption>
+          </figure>
+
+          <figure class="hero-trio-item">
+            <div class="phone-frame">
+              <img data-screen="shortcuts" src="assets/screens/en/dark/shortcuts.webp" width="1020" height="2216" data-alt-en="Flow Apple Shortcuts Automation and iCloud Sync Hub" data-alt-zh="Flow 快捷指令无感记账与 iCloud 云同步" alt="Flow Shortcuts and Automation" loading="eager" decoding="async" />
+            </div>
+            <figcaption>
+              <div class="trio-caption"><span class="en">Shortcuts &amp; Automation</span><span class="zh">快捷指令无感记账</span></div>
+              <div class="trio-sub"><span class="en">Action Button, Back Tap, and Share Sheet.</span><span class="zh">操作按钮、轻点背面与共享表单。</span></div>
+            </figcaption>
+          </figure>
         </div>
-        <h2>
-          <span class="en">Tap once. Already logged.</span>
-          <span class="zh">按一下，账已记好。</span>
-        </h2>
-        <p class="feature-lead">
-          <span class="en">Bookkeeping sticks only when it takes less than a second. Flow integrates deeply with iOS system triggers so you rarely even need to open the app.</span>
-          <span class="zh">真正能坚持下来的记账，必须足够无感。Flow 深度打通 iOS 系统级入口，让你几乎无需打开 App 就能完成记账。</span>
-        </p>
-        <ul class="feature-points">
-          <li>
-            <span class="pt-dot"></span>
-            <div>
-              <span class="en"><strong>Action Button &amp; Back Tap Shortcut:</strong> Install Flow's hosted <em>Quick Bookkeeping</em> shortcut in one tap and bind it to your iPhone Action Button or Back Tap to capture any screen automatically.</span>
-              <span class="zh"><strong>操作按钮 / 轻点背面一键截屏记账：</strong>内置「快速记账」快捷指令直达链接，绑定后在任意支付页一按即可自动识图入账。</span>
-            </div>
-          </li>
-          <li>
-            <span class="pt-dot mint"></span>
-            <div>
-              <span class="en"><strong>Native Share Sheet ("Send to Flow"):</strong> Share an order screenshot from Photos, Mail, or Safari and record quietly in the background without switching apps.</span>
-              <span class="zh"><strong>系统共享表单静默记账：</strong>在相册或任意应用选择「发送给 Flow 记账」，后台自动解析入账，不打断当前浏览。</span>
-            </div>
-          </li>
-          <li>
-            <span class="pt-dot"></span>
-            <div>
-              <span class="en"><strong>Apple Pay Automation &amp; Private iCloud:</strong> Trigger instant logging from Apple Wallet transactions and sync privately across your Apple devices via iCloud CloudKit.</span>
-              <span class="zh"><strong>Apple Pay 交易联动与私有 iCloud 同步：</strong>支持钱包交易自动化记账，数据通过你的个人 iCloud 空间在多设备间私密同步。</span>
-            </div>
-          </li>
-        </ul>
-      </div>
-      <div class="feature-media">
-        <img class="phone-shot" data-screen="shortcuts" src="assets/screens/en/dark/shortcuts.jpg" data-alt-en="Flow iCloud Sync and iPhone Shortcuts Automation Hub" data-alt-zh="Flow iCloud 云同步与快捷指令自动化中心" alt="Flow Sync and Automation" loading="lazy" />
       </div>
     </section>
 
-    <!-- Section 5: Titanium Card Pack & NFC -->
-    <section class="feature-showcase" id="cards">
-      <div class="feature-copy">
-        <div class="section-num">
-          <span>05</span><span>·</span>
-          <span class="en">TITANIUM CARD PACK &amp; NFC TRANSIT</span>
-          <span class="zh">实体感随行卡包与 NFC 交通卡</span>
-        </div>
-        <h2>
-          <span class="en">Cards that feel real — with scheduled bill radar.</span>
-          <span class="zh">触手可及的实体卡包，透视每一张卡的自由现金。</span>
-        </h2>
-        <p class="feature-lead">
-          <span class="en">Unify credit cards, checking accounts, digital wallets, and physical transit passes inside a tactile stacked card deck that calculates your true free cash after upcoming bills.</span>
-          <span class="zh">将信用卡、储蓄卡、数字钱包与实体交通卡收纳进立体堆叠卡包，支持自定义卡面美学，自动扣除未来 30 天待付账单算出真实可用余额。</span>
-        </p>
-        <ul class="feature-points">
-          <li>
-            <span class="pt-dot mint"></span>
-            <div>
-              <span class="en"><strong>Custom Card Artwork:</strong> Personalize any card face with crisp ISO 1.59:1 imagery and inspect monthly spending sparklines per instrument.</span>
-              <span class="zh"><strong>自定义卡面美学：</strong>支持为每张卡片导入专属封面图，按单卡查看当月支出趋势曲线与信用额度。</span>
-            </div>
-          </li>
-          <li>
-            <span class="pt-dot"></span>
-            <div>
-              <span class="en"><strong>CoreNFC Transit Card Sync:</strong> Hold compatible FeliCa / T-Union transit cards or NFC tags near the top of your iPhone to sync balances and log commutes in one tap.</span>
-              <span class="zh"><strong>NFC 交通卡轻触同步：</strong>将支持的交通联合或 FeliCa 实体交通卡贴近 iPhone 顶部，一键同步卡内余额并记录通勤支出。</span>
-            </div>
-          </li>
-          <li>
-            <span class="pt-dot mint"></span>
-            <div>
-              <span class="en"><strong>30-Day Commitment Radar:</strong> Automatically subtract recurring subscriptions and dues from each card's balance so you never double-spend committed money.</span>
-              <span class="zh"><strong>30 日待付账单雷达：</strong>自动关联每张卡的周期订阅与固定扣款，清晰区分账面余额与真正可支配的自由现金。</span>
-            </div>
-          </li>
-        </ul>
-      </div>
-      <div class="feature-media">
-        <img class="phone-shot" data-screen="cards" src="assets/screens/en/dark/cards.jpg" data-alt-en="Flow Titanium Card Pack with custom card artwork and NFC transit sync" data-alt-zh="Flow 钛金属随行卡包与自定义卡面" alt="Flow Titanium Card Pack" loading="lazy" />
-      </div>
-    </section>
-
-    <!-- Section 6: Monthly Editorial Recap Posters -->
-    <section class="feature-showcase reverse" id="recap">
-      <div class="feature-copy">
-        <div class="section-num">
-          <span>06</span><span>·</span>
-          <span class="en">MONTHLY MAGAZINE RECAP POSTERS</span>
-          <span class="zh">月度杂志账单海报</span>
-        </div>
-        <h2>
-          <span class="en">Share your discipline, keep your salary private.</span>
-          <span class="zh">晒出消费节奏，藏好真实金额。</span>
-        </h2>
-        <p class="feature-lead">
-          <span class="en">Turn every completed month into a clean, magazine-grade summary card designed for sharing — without ever exposing exact balances or income figures.</span>
-          <span class="zh">一键将月度收支浓缩为高质感杂志海报，无论发朋友圈还是小红书，都能优雅分享自律成果而不泄露收入隐私。</span>
-        </p>
-        <ul class="feature-points">
-          <li>
-            <span class="pt-dot mint"></span>
-            <div>
-              <span class="en"><strong>One-Tap Privacy Mode:</strong> Hide all currency figures instantly so your card displays only Savings Rate, Spending Rhythm sparkline, and category percentages.</span>
-              <span class="zh"><strong>一键隐私模式（仅展示比例）：</strong>自动隐藏所有具体金额，只保留结余率圆环、消费节律图与主要分类占比。</span>
-            </div>
-          </li>
-          <li>
-            <span class="pt-dot"></span>
-            <div>
-              <span class="en"><strong>3:4 &amp; 9:16 Ready Exports:</strong> Switch between feed-ready 3:4 cards and vertical 9:16 story posters rendered crisply at 3× resolution.</span>
-              <span class="zh"><strong>3:4 与 9:16 双比例高清导出：</strong>原生 3 倍高清渲染，精准适配小红书图文、Instagram 与微信朋友圈。</span>
-            </div>
-          </li>
-          <li>
-            <span class="pt-dot mint"></span>
-            <div>
-              <span class="en"><strong>Obsidian Dark &amp; Warm Paper Light:</strong> Pick the visual mood that matches your aesthetic and share or copy to clipboard in a single tap.</span>
-              <span class="zh"><strong>曜石深色与暖纸浅色双主题：</strong>随心切换海报风格，一键保存、系统分享或复制到剪贴板。</span>
-            </div>
-          </li>
-        </ul>
-      </div>
-      <div class="feature-media">
-        <img class="phone-shot" data-screen="recap" src="assets/screens/en/dark/recap.jpg" data-alt-en="Flow Monthly Magazine Recap Poster with one-tap privacy toggle" data-alt-zh="Flow 月度杂志账单海报与一键隐私隐藏金额开关" alt="Flow Monthly Recap Poster" loading="lazy" />
-      </div>
-    </section>
-
-    <!-- Section 7: Multi-Ledger Personal & Business -->
-    <section class="feature-showcase" id="multiledger">
-      <div class="feature-copy">
-        <div class="section-num">
-          <span>07</span><span>·</span>
-          <span class="en">PERSONAL &amp; BUSINESS MULTI-LEDGER</span>
-          <span class="zh">个人与工作室独立多账本</span>
-        </div>
-        <h2>
-          <span class="en">Personal life and studio books, cleanly separate.</span>
-          <span class="zh">生活与工作彻底分账，报销抵扣井井有条。</span>
-        </h2>
-        <p class="feature-lead">
-          <span class="en">Built for indie professionals, freelancers, and side-hustlers who want crystal-clear separation between personal cashflow and business operations — without switching apps.</span>
-          <span class="zh">专为自由职业者、独立开发者与副业经营者打造：一个 App 内清晰隔离个人消费与工作室收支，也能随时汇总全局视图。</span>
-        </p>
-        <ul class="feature-points">
-          <li>
-            <span class="pt-dot"></span>
-            <div>
-              <span class="en"><strong>Dedicated Business Category Packs:</strong> Switch ledgers in one tap from the top pill, complete with isolated budgets, charts, and business-scoped categories.</span>
-              <span class="zh"><strong>专属工作分类体系：</strong>顶部胶囊一键切换「个人账本」「工作室账本」或「全部账本」，预算与图表完全独立核算。</span>
-            </div>
-          </li>
-          <li>
-            <span class="pt-dot mint"></span>
-            <div>
-              <span class="en"><strong>Tax-Deductible &amp; Reimbursable Tags:</strong> Track deductible expenses and personal out-of-pocket reimbursements with dedicated summary cards in Analytics.</span>
-              <span class="zh"><strong>税前抵扣与个人垫付追踪：</strong>在分析页实时汇总可税前抵扣总额与待报销金额，年终对账不再翻找零散票据。</span>
-            </div>
-          </li>
-          <li>
-            <span class="pt-dot"></span>
-            <div>
-              <span class="en"><strong>1-Tap Tax CSV Export &amp; Statement Import:</strong> Export full or tax-deductible-only CSV books anytime, or batch-import existing CSV/Excel statements with deduplication.</span>
-              <span class="zh"><strong>一键导出税务 CSV 与批量导入：</strong>随时导出完整或税前抵扣专用 CSV，并支持 CSV/Excel 历史账单去重导入。</span>
-            </div>
-          </li>
-        </ul>
-      </div>
-      <div class="feature-media">
-        <img class="phone-shot" data-screen="business" src="assets/screens/en/dark/business.jpg" data-alt-en="Flow Business Ledger Analytics with Tax-Deductible and Reimbursable CSV export" data-alt-zh="Flow 工作室账本分析页与税前抵扣导出" alt="Flow Business Multi-Ledger Analytics" loading="lazy" />
-      </div>
-    </section>
-
-    <!-- Privacy Architecture Strip -->
-    <section class="privacy-strip">
-      <h2>
-        <span class="en">Private by architecture, not just by promise.</span>
-        <span class="zh">从架构底层出发的隐私边界。</span>
-      </h2>
-      <p class="sub">
-        <span class="en">Your financial life belongs on your device — never on an ad-tech server or third-party bank-credential aggregator.</span>
-        <span class="zh">你的财务轨迹只属于你自己——不上传开发者服务器，不集成广告或行为追踪 SDK。</span>
-      </p>
-      <div class="pillar-grid">
-        <div class="pillar">
-          <h3><span class="en">Zero Tracking · Data Not Collected</span><span class="zh">零追踪 · 开发者不收集数据</span></h3>
+    <!-- Band 1: Local-First AI Copilot (Flagship Core Feature #1) -->
+    <section class="band alt" id="ai">
+      <div class="band-inner">
+        <div class="spotlight-head">
+          <p class="kicker"><span class="en">01 · Flow AI Copilot</span><span class="zh">01 · 本地优先 AI 助手</span></p>
+          <h2>
+            <span class="en">Snap a receipt. Chat naturally. Logged.</span>
+            <span class="zh">拍张照，聊一句，自动分账入库。</span>
+          </h2>
           <p>
-            <span class="en">No analytics SDKs, no ads, and no developer backend. Ledger data stays locally in SwiftData and syncs via your personal iCloud.</span>
-            <span class="zh">零统计 SDK、零广告、无开发者后台服务器。数据保存在本地并通过你的个人 iCloud 私有同步。</span>
+            <span class="en">Record multiple expenses in one sentence, paste or share receipt screenshots, edit past entries, or ask for a live cashflow briefing — with crisp one-tap confirmation before anything is saved.</span>
+            <span class="zh">一句话同时记录多笔收支、识别订单截图、修改账单或生成财务简报——每笔待入账记录清晰预览，一键确认入库。</span>
           </p>
         </div>
-        <div class="pillar">
-          <h3><span class="en">Hide Balances &amp; Face ID</span><span class="zh">隐藏金额与面容 ID 保护</span></h3>
-          <p>
-            <span class="en">Mask figures as •••••• across public spaces and tap any number to peek briefly. Hardware Keychain protects optional API keys.</span>
-            <span class="zh">在公共场合一键将所有金额隐藏为 ••••••，轻点即可临时查看；硬件钥匙串守护所有本地密钥。</span>
-          </p>
-        </div>
-        <div class="pillar">
-          <h3><span class="en">Full Export &amp; 1-Tap Erasure</span><span class="zh">完整导出与一键永久清除</span></h3>
-          <p>
-            <span class="en">Your data is never locked in. Export open CSV files anytime, withdraw Cloud AI consent, or permanently erase all records in Settings.</span>
-            <span class="zh">数据永不被锁定：随时导出开放格式 CSV，随时撤回云端 AI 授权，或一键永久清除全部账本记录。</span>
-          </p>
+
+        <div class="spotlight-stage">
+          <div class="stage-media">
+            <div class="phone-frame">
+              <img data-screen="ai" src="assets/screens/en/dark/ai.webp" width="1020" height="2216" data-alt-en="Flow AI Copilot multi-ledger entry extraction" data-alt-zh="Flow AI 助手多账本智能路由" alt="Flow AI Copilot" loading="lazy" decoding="async" />
+            </div>
+          </div>
+
+          <div class="utility-stack">
+            <article class="utility-card">
+              <h3><span class="en">Runs 100% offline with Local Core</span><span class="zh">端侧本地引擎，完全离线运行</span></h3>
+              <p>
+                <span class="en">Works out of the box with zero API fees using Flow's fast deterministic engine, plus optional downloadable on-device open-weight models stored locally and excluded from iCloud Backup.</span>
+                <span class="zh">开箱即用、零 API 费用：内置极低功耗规则引擎，并支持一键下载端侧开源大模型（本地存储，不占用 iCloud 备份空间）。</span>
+              </p>
+            </article>
+
+            <article class="utility-card">
+              <h3><span class="en">Optional Bring-Your-Own Cloud AI</span><span class="zh">按需接入自定义云端与视觉模型</span></h3>
+              <p>
+                <span class="en">Prefer your own Cloud AI or Vision model? Configure any compatible provider with keys stored in Apple's hardware Keychain and explicit, revocable data-sharing consent before a single byte leaves your iPhone.</span>
+                <span class="zh">如需连接自有云端或视觉识图模型，可配置任意兼容接口；密钥存于硬件钥匙串，首次发送前需显式授权并可随时撤回。</span>
+              </p>
+            </article>
+
+            <article class="utility-card">
+              <h3><span class="en">Multi-Ledger &amp; Tax-Tag Smart Routing</span><span class="zh">跨账本智能分流与税前抵扣标记</span></h3>
+              <p>
+                <span class="en">Mention personal coffee and studio software in the same prompt — Flow routes each entry to the right ledger, card, category, and tax-deductible flag automatically.</span>
+                <span class="zh">同一句话里的个人咖啡与工作室软件订阅，AI 自动匹配对应账本、卡片、分类并打上可税前抵扣标记。</span>
+              </p>
+            </article>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Bottom App Store CTA -->
-    <section class="cta-banner">
-      <h2>
-        <span class="en">Ready for quieter books?</span>
-        <span class="zh">开启更安静、更清醒的记账体验。</span>
-      </h2>
-      <p>
-        <span class="en">Designed natively for iPhone with Obsidian Dark and Warm Paper Light themes, English and Simplified Chinese support, and zero clutter.</span>
-        <span class="zh">为 iPhone 原生精雕细琢，支持曜石暗色与暖纸浅色双主题、中英双语无缝切换，还你一份安静克制的个人账本。</span>
-      </p>
-      <div class="hero-actions" style="margin-bottom: 0;">
-        <a class="appstore-btn" href="#download" data-appstore-trigger>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.79-.96 2.84 1.04.08 2.08-.52 2.72-1.3z"/></svg>
-          <span class="as-text">
-            <span class="as-sub"><span class="en">Download on the</span><span class="zh">前往下载</span></span>
-            <span class="as-main">App Store</span>
-          </span>
-        </a>
-        <a class="btn-secondary" href="support.html">
-          <span class="en">Support &amp; FAQ</span>
-          <span class="zh">帮助与常见问题</span>
-        </a>
+    <!-- Band 2: One-Tap Shortcuts & Automation (Flagship Core Feature #2) -->
+    <section class="band" id="shortcuts">
+      <div class="band-inner">
+        <div class="spotlight-head">
+          <p class="kicker"><span class="en">02 · Apple Shortcuts &amp; iCloud Sync</span><span class="zh">02 · 快捷指令与无感记账</span></p>
+          <h2>
+            <span class="en">Tap once. Already logged.</span>
+            <span class="zh">按一下，账已记好。</span>
+          </h2>
+          <p>
+            <span class="en">Bookkeeping becomes effortless when you never have to open the app. Flow plugs straight into iPhone's hardware Action Button, Back Tap, Share Sheet, and Apple Pay automations.</span>
+            <span class="zh">无需跳转打开 App，才是能坚持下来的记账方式。Flow 深度打通 iPhone 操作按钮、轻点背面、系统共享表单与 Apple Pay 自动化。</span>
+          </p>
+        </div>
+
+        <div class="spotlight-stage media-right">
+          <div class="stage-media">
+            <div class="phone-frame">
+              <img data-screen="shortcuts" src="assets/screens/en/dark/shortcuts.webp" width="1020" height="2216" data-alt-en="Flow Sync and iPhone Shortcuts Automation Suite" data-alt-zh="Flow 云同步与 iPhone 快捷自动化套件" alt="Flow Shortcuts Automation" loading="lazy" decoding="async" />
+            </div>
+          </div>
+
+          <div class="utility-stack">
+            <article class="utility-card">
+              <h3><span class="en">Action Button &amp; Back Tap Screenshot Shortcut</span><span class="zh">操作按钮 / 轻点背面 · 一键截屏记账</span></h3>
+              <p>
+                <span class="en">Install Flow's verified <em>Quick Bookkeeping</em> shortcut directly into Apple Shortcuts in one tap. Bind it to your Action Button or Back Tap to capture any payment screen and log automatically.</span>
+                <span class="zh">一键跳转安装官方「快速记账」快捷指令，绑定至操作按钮或轻点背面，付款后一按即完成无痕截屏识图入账。</span>
+              </p>
+            </article>
+
+            <article class="utility-card">
+              <h3><span class="en">Native Share Sheet · "Send to Flow"</span><span class="zh">系统共享表单 · 后台静默识图记账</span></h3>
+              <p>
+                <span class="en">Share any receipt or order screenshot from Photos, Mail, or Safari and tap <em>Send to Flow</em> to parse and record it quietly in the background without leaving your current app.</span>
+                <span class="zh">在相册、微信或任意应用中点击分享订单截图，选择「发送给 Flow 记账」即可在后台静默解析入库，不打断当前操作。</span>
+              </p>
+            </article>
+
+            <article class="utility-card">
+              <h3><span class="en">Apple Pay Automation &amp; Private iCloud</span><span class="zh">Apple Pay 交易联动与私有 iCloud 同步</span></h3>
+              <p>
+                <span class="en">Pair Apple Wallet transaction triggers with Flow's App Intents for automatic logging, while private iCloud CloudKit keeps every ledger, card, and category synced across your Apple devices.</span>
+                <span class="zh">配合 Apple 钱包交易自动化实现刷卡即记账；所有账本、卡片与分类通过你的个人 iCloud 私有空间在多设备间加密同步。</span>
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 3: "Can I Afford It?" 48h Cool-Off Simulator -->
+    <section class="band alt" id="cooloff">
+      <div class="band-inner">
+        <div class="spotlight-head">
+          <p class="kicker"><span class="en">03 · Pre-Purchase Clarity</span><span class="zh">03 · 3 秒消费冷静模拟器</span></p>
+          <h2>
+            <span class="en">Check before you spend — not after.</span>
+            <span class="zh">下单前先算清楚，冷静 48 小时。</span>
+          </h2>
+          <p>
+            <span class="en">Enter any contemplated purchase to see real math in three seconds, or pause it for 48 hours so impulse never derails your month.</span>
+            <span class="zh">在付款前 3 秒用真实账本数据测算影响，犹豫时一键放入 48 小时冷静清单，让克制看得见。</span>
+          </p>
+        </div>
+
+        <div class="spotlight-stage">
+          <div class="stage-media">
+            <div class="phone-frame">
+              <img data-screen="afford" src="assets/screens/en/dark/afford.webp" width="1020" height="2216" data-alt-en="Can I Afford It purchase simulator and 48-hour cool-off queue" data-alt-zh="买得起吗消费冷静器与 48 小时冷静清单" alt="Can I Afford It simulator" loading="lazy" decoding="async" />
+            </div>
+          </div>
+
+          <div class="utility-stack">
+            <article class="utility-card">
+              <h3><span class="en">Live Month-End Forecast &amp; Cap Impact</span><span class="zh">月末结余与分类预算实时联动预览</span></h3>
+              <p>
+                <span class="en">Watch how a purchase shifts your projected month-end balance, how many days of Safe Daily Spend it consumes, and whether your category cap stays green.</span>
+                <span class="zh">实时呈现该笔消费带来的月末预计结余变动、占用的日均可用天数以及对应分类预算进度条变化。</span>
+              </p>
+            </article>
+
+            <article class="utility-card">
+              <h3><span class="en">48-Hour Cool-Off Reminder Queue</span><span class="zh">48 小时冷静提醒队列</span></h3>
+              <p>
+                <span class="en">Tap <em>Pause 48 Hours</em> to schedule a calm local check-in notification. When the timer completes, choose <em>Skip</em> or <em>Buy</em> with a clear head.</span>
+                <span class="zh">点击「冷静 48 小时」自动创建本地提醒；冷静期结束后从容选择「不买了」或一键「已买」入账。</span>
+              </p>
+            </article>
+
+            <article class="utility-card">
+              <h3><span class="en">Cumulative "Saved by Pausing" Counter</span><span class="zh">「冷静已省」累计成果</span></h3>
+              <p>
+                <span class="en">Every skipped purchase adds to your protected savings total — turning restraint into visible progress instead of nagging alerts.</span>
+                <span class="zh">每次理性放弃冲动消费都会计入「冷静已省」总额，用正向反馈替代说教式提醒。</span>
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 4: Executive Cashflow & Custom Payday Cycle -->
+    <section class="band" id="cashflow">
+      <div class="band-inner">
+        <div class="spotlight-head">
+          <p class="kicker"><span class="en">04 · Executive Cashflow &amp; Widgets</span><span class="zh">04 · 全景现金流与自定义发薪日</span></p>
+          <h2>
+            <span class="en">Your month, aligned to your payday.</span>
+            <span class="zh">本月结余与月末预测，贴合真实发薪节奏。</span>
+          </h2>
+          <p>
+            <span class="en">Track live net position, projected month-end close after scheduled bills, and daily safe spend — right inside Flow or directly on your iPhone Lock Screen.</span>
+            <span class="zh">在「本月结余」「月末预测」与「交通卡」视图间丝滑切换，结合真实发薪日校准全月节奏，锁屏抬眼即可查看今日可花额度。</span>
+          </p>
+        </div>
+
+        <div class="spotlight-stage media-right">
+          <div class="stage-media">
+            <div class="phone-frame">
+              <img data-screen="overview" src="assets/screens/en/dark/overview.webp" width="1020" height="2216" data-alt-en="Flow Overview dashboard with Position, Daily Safe, and Cap Pacing" data-alt-zh="Flow 概览页展示本月结余、日均可用与预算节奏" alt="Flow Overview" loading="lazy" decoding="async" />
+            </div>
+          </div>
+
+          <div class="utility-stack">
+            <article class="utility-card">
+              <h3><span class="en">Custom Payday Cycle (Day 1–28)</span><span class="zh">自定义发薪起算日（每月 1–28 日）</span></h3>
+              <p>
+                <span class="en">Anchor your budget window to the 10th, 15th, 25th, or any day you get paid so Overview, Cap Pacing, Analytics, and widgets stay synchronized.</span>
+                <span class="zh">支持将每月任意一天设为预算周期起算日，概览结余、预算节奏、图表分析与小组件同步校准。</span>
+              </p>
+            </article>
+
+            <article class="utility-card">
+              <h3><span class="en">Calendar-Needle Cap Pacing</span><span class="zh">日历标线式预算节奏看板</span></h3>
+              <p>
+                <span class="en">Compare every category's spending bar against today's date needle, spot hot categories immediately, and search all caps in a single directory.</span>
+                <span class="zh">每个分类进度条均标注今日时间刻度线，一眼识别超速消费分类，并支持快速检索全部预算项。</span>
+              </p>
+            </article>
+
+            <article class="utility-card">
+              <h3><span class="en">Lock Screen "Safe Today" &amp; Control Center</span><span class="zh">锁屏「今日可花」与控制中心一键快记</span></h3>
+              <p>
+                <span class="en">Check your remaining daily safe budget on the Lock Screen and add Flow's Control Center button to jump straight into the calculator keypad from anywhere.</span>
+                <span class="zh">锁屏组件实时呈现今日安全消费额度；添加控制中心按钮，随时随地一键唤醒计算器快记键盘。</span>
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 5: Two-Column Apple Product Bento Grid (Cards & NFC + Monthly Recap Poster) -->
+    <section class="band alt" id="cards-recap">
+      <div class="band-inner">
+        <div class="bento-grid">
+          <article class="bento-tile">
+            <p class="kicker"><span class="en">05 · Titanium Card Pack</span><span class="zh">05 · 随行卡包与 NFC</span></p>
+            <h3><span class="en">Cards that feel real.</span><span class="zh">触手可及的实体卡包。</span></h3>
+            <p class="bento-sub">
+              <span class="en">Organize credit cards, checking, wallets, and NFC transit passes with custom card artwork and 30-day scheduled commitment tracking.</span>
+              <span class="zh">立体堆叠管理信用卡、储蓄卡与交通卡，支持自定义卡面美学、30 日待付雷达与 NFC 交通卡轻触同步。</span>
+            </p>
+            <div class="phone-frame">
+              <img data-screen="cards" src="assets/screens/en/dark/cards.webp" width="1020" height="2216" data-alt-en="Flow Titanium Card Pack with custom card artwork and NFC transit" data-alt-zh="Flow 钛金属随行卡包与自定义卡面" alt="Flow Titanium Card Pack" loading="lazy" decoding="async" />
+            </div>
+            <ul class="bento-list">
+              <li><span class="en">Custom Card Artwork</span><span class="zh">自定义卡面</span></li>
+              <li><span class="en">CoreNFC Transit Sync</span><span class="zh">NFC 交通卡同步</span></li>
+              <li><span class="en">30d Free Cash Radar</span><span class="zh">30日自由现金</span></li>
+            </ul>
+          </article>
+
+          <article class="bento-tile">
+            <p class="kicker"><span class="en">06 · Monthly Recap Poster</span><span class="zh">06 · 月度杂志账单海报</span></p>
+            <h3><span class="en">Share rhythm, hide numbers.</span><span class="zh">晒出节奏，藏好金额。</span></h3>
+            <p class="bento-sub">
+              <span class="en">Export 3:4 or 9:16 magazine summary cards with one-tap Privacy Mode that hides exact currency amounts and shares only your percentages.</span>
+              <span class="zh">一键生成 3:4 与 9:16 高清月度杂志海报，开启隐私模式仅展示结余率与分类占比，不泄露真实金额。</span>
+            </p>
+            <div class="phone-frame">
+              <img data-screen="recap" src="assets/screens/en/dark/recap.webp" width="1020" height="2216" data-alt-en="Flow Monthly Magazine Recap Poster with one-tap privacy mode" data-alt-zh="Flow 月度杂志账单海报与一键隐私模式" alt="Flow Monthly Recap Poster" loading="lazy" decoding="async" />
+            </div>
+            <ul class="bento-list">
+              <li><span class="en">1-Tap Privacy Toggle</span><span class="zh">一键隐藏金额</span></li>
+              <li><span class="en">3:4 &amp; 9:16 HD Export</span><span class="zh">3:4 与 9:16 高清导出</span></li>
+              <li><span class="en">Dark &amp; Warm Paper</span><span class="zh">明暗双风格</span></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 6: Personal & Business Multi-Ledger -->
+    <section class="band" id="multiledger">
+      <div class="band-inner">
+        <div class="spotlight-head">
+          <p class="kicker"><span class="en">07 · Personal &amp; Business Multi-Ledger</span><span class="zh">07 · 个人与工作室独立分账</span></p>
+          <h2>
+            <span class="en">Personal life and studio books, cleanly separate.</span>
+            <span class="zh">生活与工作彻底分账，税务报销一目了然。</span>
+          </h2>
+          <p>
+            <span class="en">Switch between Personal, Studio/Business, and combined All-Ledgers views in one tap — built for freelancers, indie makers, and side-hustlers.</span>
+            <span class="zh">顶部胶囊一键切换「个人账本」「工作室账本」或「全部账本」，专为自由职业者与独立创作者打造。</span>
+          </p>
+        </div>
+
+        <div class="spotlight-stage">
+          <div class="stage-media">
+            <div class="phone-frame">
+              <img data-screen="business" src="assets/screens/en/dark/business.webp" width="1020" height="2216" data-alt-en="Flow Business Ledger Analytics with Tax-Deductible and Reimbursable CSV export" data-alt-zh="Flow 工作室账本分析页与税前抵扣 CSV 导出" alt="Flow Business Multi-Ledger" loading="lazy" decoding="async" />
+            </div>
+          </div>
+
+          <div class="utility-stack">
+            <article class="utility-card">
+              <h3><span class="en">Isolated Categories &amp; Budgets</span><span class="zh">专属业务分类包与独立预算</span></h3>
+              <p>
+                <span class="en">Every Business ledger ships with its own Cloud/SaaS, Client Travel, Contractors, and Revenue categories without cluttering your personal everyday spending.</span>
+                <span class="zh">工作账本内置云服务、商务差旅、外包协作与项目营收等专属分类体系，与个人日常收支互不干扰。</span>
+              </p>
+            </article>
+
+            <article class="utility-card">
+              <h3><span class="en">Tax-Deductible &amp; Reimbursable Summaries</span><span class="zh">税前抵扣与个人垫付实时汇总</span></h3>
+              <p>
+                <span class="en">Tag deductible expenses and personal out-of-pocket reimbursements as you log, then review live totals right inside Analytics.</span>
+                <span class="zh">记账时随手标记「可税前抵扣」与「个人垫付待报销」，在分析页自动汇总总额，清晰可查。</span>
+              </p>
+            </article>
+
+            <article class="utility-card">
+              <h3><span class="en">1-Tap Tax CSV Export &amp; Statement Import</span><span class="zh">一键导出税务 CSV 与批量导入</span></h3>
+              <p>
+                <span class="en">Export full books or tax-deductible-only CSV files anytime, and batch-import existing CSV or Excel statements with smart duplicate detection.</span>
+                <span class="zh">随时导出完整账本或税前抵扣专用 CSV，并支持 CSV/Excel 历史账单自动去重导入。</span>
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 7: Privacy Architecture + Closing App Store CTA -->
+    <section class="band alt" id="privacy-pillars">
+      <div class="band-inner">
+        <div class="spotlight-head" style="margin-bottom: 16px;">
+          <p class="kicker"><span class="en">Privacy by Architecture</span><span class="zh">从底层架构出发的隐私保护</span></p>
+          <h2>
+            <span class="en">Your finances stay yours.</span>
+            <span class="zh">你的账本，只属于你自己。</span>
+          </h2>
+          <p>
+            <span class="en">No bank-password scraping, no ad trackers, and no developer servers holding your financial history.</span>
+            <span class="zh">不索要银行密码，零广告与行为追踪，无开发者后台服务器留存你的财务数据。</span>
+          </p>
+        </div>
+
+        <div class="pillar-grid">
+          <article class="utility-card">
+            <h3><span class="en">Data Not Collected</span><span class="zh">零追踪 · 开发者不收集数据</span></h3>
+            <p>
+              <span class="en">Stored locally on your iPhone in SwiftData and synced exclusively through your private Apple iCloud account.</span>
+              <span class="zh">默认保存在本机 SwiftData 数据库，并仅通过你的个人 Apple iCloud 私有空间同步。</span>
+            </p>
+          </article>
+          <article class="utility-card">
+            <h3><span class="en">Hide Balances &amp; Face ID</span><span class="zh">隐藏金额与面容 ID 守护</span></h3>
+            <p>
+              <span class="en">Mask figures as •••••• in public and tap any figure to peek. Optional API keys live strictly in hardware Keychain.</span>
+              <span class="zh">公共场合一键隐藏金额为 ••••••，轻点可临时查看；可选云端密钥由硬件钥匙串加密保护。</span>
+            </p>
+          </article>
+          <article class="utility-card">
+            <h3><span class="en">Open CSV &amp; 1-Tap Erasure</span><span class="zh">开放导出与一键永久清除</span></h3>
+            <p>
+              <span class="en">Export complete CSV records anytime, withdraw Cloud AI consent, or permanently erase all ledger data in Settings.</span>
+              <span class="zh">随时导出开放格式 CSV、撤回云端 AI 共享授权，或在「设置」中一键永久清除全部记录。</span>
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="band-inner">
+        <div class="closing-cta">
+          <h2>
+            <span class="en">Ready for quieter books?</span>
+            <span class="zh">准备好拥有更安静的账本了吗？</span>
+          </h2>
+          <p>
+            <span class="en">Native for iPhone with Obsidian Dark and Warm Paper Light themes, full English &amp; Simplified Chinese support, and zero clutter.</span>
+            <span class="zh">专为 iPhone 原生打造，完整适配曜石暗色与暖纸浅色双主题及中英双语，还你一份安静克制的个人财务中枢。</span>
+          </p>
+          <div class="cta-row">
+            <a class="appstore-pill" href="#download" data-appstore-trigger>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.79-.96 2.84 1.04.08 2.08-.52 2.72-1.3z"/></svg>
+              <span class="as-lines">
+                <span class="as-kicker"><span class="en">Download on the</span><span class="zh">在 App Store 下载</span></span>
+                <span class="as-label">App Store</span>
+              </span>
+            </a>
+            <a class="btn-outline-pill" href="support.html">
+              <span class="en">Support &amp; FAQ</span>
+              <span class="zh">帮助与常见问题</span>
+            </a>
+          </div>
+        </div>
       </div>
     </section>
   </main>
 
-  <!-- App Store Placeholder Dialog (automatically bypassed once APP_STORE_URL is set in site.js) -->
+  <!-- App Store Placeholder Dialog (automatically bypassed once APP_STORE_URL is populated in site.js) -->
   <div id="appstore-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="appstore-modal-title">
     <div class="modal-card">
       <img src="assets/app-icon.png" alt="Flow App Icon" />
       <h3 id="appstore-modal-title">
-        <span class="en">Preparing for App Store Launch</span>
-        <span class="zh">Flow 即将登陆 App Store</span>
+        <span class="en">App Store Link Coming at Launch</span>
+        <span class="zh">App Store 下载页即将上线</span>
       </h3>
       <p>
-        <span class="en">Flow is currently completing final App Store release preparation. This button will open the App Store download page directly upon launch. Want early access or a launch ping?</span>
-        <span class="zh">Flow 正在进行 App Store 上架前最后准备，正式发布后点击此按钮将直达 App Store 下载页。如需提前体验或获取上架通知，欢迎来信联系。</span>
+        <span class="en">Flow is finishing final App Store release preparation. Once live, this button will open Flow directly in the App Store.</span>
+        <span class="zh">Flow 正在进行 App Store 上架前最后准备。正式发布后，点击此按钮将直接跳转至 App Store 下载页。</span>
       </p>
       <div class="modal-actions">
-        <a class="btn-primary" href="mailto:boringlink@outlook.com?subject=Flow%20App%20Store%20Launch%20Notification">
+        <a class="btn-blue-pill sm" href="mailto:boringlink@outlook.com?subject=Flow%20App%20Store%20Launch%20Notification">
           <span class="en">Notify Me by Email</span>
           <span class="zh">邮件预约上架通知</span>
         </a>
-        <button id="appstore-modal-close" class="btn-secondary" type="button">
+        <button id="appstore-modal-close" class="utility-btn" type="button" style="padding: 6px 14px;">
           <span class="en">Close</span>
           <span class="zh">关闭</span>
         </button>
@@ -487,13 +507,20 @@
     </div>
   </div>
 
+  <!-- Apple Parchment Footer -->
   <footer class="site-footer">
     <div class="footer-inner">
-      <div>© 2026 Flow · <a href="mailto:boringlink@outlook.com">boringlink@outlook.com</a></div>
-      <div class="footer-links">
-        <a href="privacy.html"><span class="en">Privacy Policy</span><span class="zh">隐私政策</span></a>
-        <a href="support.html"><span class="en">Support</span><span class="zh">帮助与支持</span></a>
-        <a href="terms.html"><span class="en">Terms &amp; Licenses</span><span class="zh">服务条款与开源许可</span></a>
+      <p class="footer-note">
+        <span class="en">Flow is a personal bookkeeping and cashflow organization tool. AI summaries, purchase simulations, and tax-deductible tags are provided for convenience only and do not constitute licensed financial, accounting, or tax advice.</span>
+        <span class="zh">说明：Flow 为个人记账与现金流整理工具。AI 简报、消费冷静模拟与税前抵扣标签仅用于日常记账辅助，不构成持牌金融、会计或税务建议。</span>
+      </p>
+      <div class="footer-bottom">
+        <div>© 2026 Flow · <a href="mailto:boringlink@outlook.com">boringlink@outlook.com</a></div>
+        <div class="footer-links">
+          <a href="privacy.html"><span class="en">Privacy Policy</span><span class="zh">隐私政策</span></a>
+          <a href="support.html"><span class="en">Support</span><span class="zh">帮助与支持</span></a>
+          <a href="terms.html"><span class="en">Terms &amp; Licenses</span><span class="zh">服务条款与开源许可</span></a>
+        </div>
       </div>
     </div>
   </footer>
