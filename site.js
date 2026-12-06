@@ -70,6 +70,13 @@
     });
   }
 
+  const SUN_SVG =
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>';
+  const MOON_SVG =
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>';
+  const GLOBE_SVG =
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"></circle><path d="M2.5 12h19"></path><path d="M12 2.5a14.5 14.5 0 0 1 0 19 14.5 14.5 0 0 1 0-19z"></path></svg>';
+
   function applyLang(lang, persistManual) {
     document.documentElement.classList.remove("lang-en", "lang-zh");
     document.documentElement.classList.add(lang === "zh" ? "lang-zh" : "lang-en");
@@ -78,7 +85,21 @@
       localStorage.setItem(LANG_KEY, lang);
     }
     const btn = document.getElementById("lang-toggle");
-    if (btn) btn.textContent = lang === "zh" ? "English" : "简体中文";
+    if (btn) {
+      const label = lang === "zh" ? "Switch to English" : "切换至简体中文";
+      btn.innerHTML = GLOBE_SVG;
+      btn.setAttribute("aria-label", label);
+      btn.setAttribute("title", label);
+    }
+    const themeBtn = document.getElementById("theme-toggle");
+    if (themeBtn) {
+      const isDark = effectiveTheme() === "dark";
+      const tLabel = isDark
+        ? (lang === "zh" ? "切换浅色模式" : "Switch to Light Mode")
+        : (lang === "zh" ? "切换深色模式" : "Switch to Dark Mode");
+      themeBtn.setAttribute("aria-label", tLabel);
+      themeBtn.setAttribute("title", tLabel);
+    }
     syncThemeAndLangImages();
   }
 
@@ -92,7 +113,14 @@
     }
     const btn = document.getElementById("theme-toggle");
     if (btn) {
-      btn.textContent = effectiveTheme() === "dark" ? "Light" : "Dark";
+      const isDark = effectiveTheme() === "dark";
+      const isZh = currentLang() === "zh";
+      const label = isDark
+        ? (isZh ? "切换浅色模式" : "Switch to Light Mode")
+        : (isZh ? "切换深色模式" : "Switch to Dark Mode");
+      btn.innerHTML = isDark ? SUN_SVG : MOON_SVG;
+      btn.setAttribute("aria-label", label);
+      btn.setAttribute("title", label);
     }
     syncThemeAndLangImages();
   }

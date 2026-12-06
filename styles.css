@@ -122,36 +122,37 @@ a:hover {
   display: none !important;
 }
 
-/* Single Unified Sticky 52px Frosted Header */
+/* Single Unified Sticky 56px Frosted Header — Mathematical 1fr / auto / 1fr Centering */
 .site-nav {
   position: sticky;
   top: 0;
   z-index: 60;
-  height: 52px;
+  height: 56px;
   background: var(--nav-sub);
   backdrop-filter: saturate(180%) blur(20px);
   -webkit-backdrop-filter: saturate(180%) blur(20px);
-  border-bottom: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline-soft);
 }
 
 .site-nav-inner {
-  max-width: 1080px;
+  max-width: 1120px;
   height: 100%;
   margin: 0 auto;
-  padding: 0 22px;
-  display: flex;
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  justify-content: space-between;
   gap: 16px;
 }
 
 .brand {
+  justify-self: start;
   display: inline-flex;
   align-items: center;
   gap: 9px;
   color: var(--ink);
   font-family: "SF Pro Display", -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
-  font-size: 18px;
+  font-size: 17px;
   font-weight: 600;
   letter-spacing: -0.015em;
   flex-shrink: 0;
@@ -169,9 +170,10 @@ a:hover {
 }
 
 .site-links {
+  justify-self: center;
   display: flex;
   align-items: center;
-  gap: 22px;
+  gap: 4px;
 }
 
 .site-links a {
@@ -179,21 +181,67 @@ a:hover {
   font-size: 13px;
   font-weight: 400;
   letter-spacing: -0.01em;
-  transition: color 0.15s ease;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  transition: color 0.15s ease, background 0.15s ease;
   white-space: nowrap;
 }
 
 .site-links a:hover,
 .site-links a.active {
   color: var(--ink);
+  background: var(--hairline-soft);
   text-decoration: none;
 }
 
 .nav-controls {
+  justify-self: end;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 4px;
   flex-shrink: 0;
+}
+
+.icon-btn {
+  appearance: none;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink-secondary);
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-pill);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+}
+
+.icon-btn:hover {
+  color: var(--ink);
+  background: var(--hairline-soft);
+}
+
+.icon-btn:focus-visible {
+  outline: 2px solid var(--action-fill);
+  outline-offset: 2px;
+}
+
+.icon-btn svg {
+  width: 17px;
+  height: 17px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.nav-divider {
+  width: 1px;
+  height: 16px;
+  background: var(--hairline);
+  margin: 0 6px;
 }
 
 .utility-btn {
@@ -204,7 +252,7 @@ a:hover {
   font-family: inherit;
   font-size: 12px;
   font-weight: 500;
-  padding: 5px 10px;
+  padding: 5px 12px;
   border-radius: var(--radius-pill);
   cursor: pointer;
   transition: border-color 0.15s ease, color 0.15s ease;
@@ -779,6 +827,10 @@ a:hover {
 
 /* Responsive */
 @media (max-width: 900px) {
+  .site-nav-inner {
+    grid-template-columns: 1fr auto;
+  }
+
   .site-links {
     display: none;
   }
