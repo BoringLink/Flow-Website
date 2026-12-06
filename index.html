@@ -10,44 +10,31 @@
   <script src="site.js"></script>
 </head>
 <body>
-  <!-- Tier 1: Global Nav (44px) -->
-  <header class="global-nav">
-    <div class="global-nav-inner">
+  <!-- Unified Sticky Frosted Header (52px) -->
+  <header class="site-nav">
+    <div class="site-nav-inner">
       <a class="brand" href="index.html">
         <img src="assets/app-icon.png" alt="Flow App Icon" />
         <span>Flow</span>
       </a>
-      <nav class="global-links">
-        <a class="active" href="index.html"><span class="en">Overview</span><span class="zh">概览</span></a>
+      <nav class="site-links" aria-label="Main navigation">
+        <a href="#ai"><span class="en">AI Copilot</span><span class="zh">AI 记账</span></a>
+        <a href="#shortcuts"><span class="en">Shortcuts</span><span class="zh">快捷指令</span></a>
+        <a href="#cooloff"><span class="en">Cool-Off</span><span class="zh">冷静器</span></a>
+        <a href="#cards-recap"><span class="en">Cards &amp; Recap</span><span class="zh">卡包与海报</span></a>
         <a href="support.html"><span class="en">Support</span><span class="zh">帮助</span></a>
         <a href="privacy.html"><span class="en">Privacy</span><span class="zh">隐私</span></a>
-        <a href="terms.html"><span class="en">Terms</span><span class="zh">条款</span></a>
       </nav>
       <div class="nav-controls">
         <button id="lang-toggle" class="utility-btn" type="button">简体中文</button>
         <button id="theme-toggle" class="utility-btn" type="button" aria-label="Toggle theme">Light</button>
+        <a class="btn-blue-pill sm" href="#download" data-appstore-trigger>
+          <span class="en">App Store</span>
+          <span class="zh">前往下载</span>
+        </a>
       </div>
     </div>
   </header>
-
-  <!-- Tier 2: Frosted Product Sub-Nav (52px) -->
-  <nav class="sub-nav" aria-label="Flow sections">
-    <div class="sub-nav-inner">
-      <div class="sub-nav-title">Flow</div>
-      <div class="sub-nav-links">
-        <a href="#ai"><span class="en">AI Copilot</span><span class="zh">AI 记账</span></a>
-        <a href="#shortcuts"><span class="en">Shortcuts</span><span class="zh">快捷指令</span></a>
-        <a href="#cooloff"><span class="en">Cool-Off</span><span class="zh">冷静器</span></a>
-        <a href="#cashflow"><span class="en">Cashflow</span><span class="zh">现金流</span></a>
-        <a href="#cards-recap"><span class="en">Cards &amp; Recap</span><span class="zh">卡包与海报</span></a>
-        <a href="#multiledger"><span class="en">Multi-Ledger</span><span class="zh">多账本</span></a>
-      </div>
-      <a class="btn-blue-pill sm" href="#download" data-appstore-trigger>
-        <span class="en">App Store</span>
-        <span class="zh">前往下载</span>
-      </a>
-    </div>
-  </nav>
 
   <main>
     <!-- Hero Gallery -->
@@ -436,10 +423,10 @@
             </p>
           </article>
           <article class="utility-card">
-            <h3><span class="en">Hide Balances &amp; Face ID</span><span class="zh">隐藏金额与面容 ID 守护</span></h3>
+            <h3><span class="en">Hide Balances &amp; Hardware Keychain</span><span class="zh">隐藏金额与硬件钥匙串</span></h3>
             <p>
-              <span class="en">Mask figures as •••••• in public and tap any figure to peek. Optional API keys live strictly in hardware Keychain.</span>
-              <span class="zh">公共场合一键隐藏金额为 ••••••，轻点可临时查看；可选云端密钥由硬件钥匙串加密保护。</span>
+              <span class="en">Mask figures as •••••• in public and tap any figure to peek. Optional Cloud AI keys are stored exclusively in Apple's hardware-backed Keychain.</span>
+              <span class="zh">公共场合一键将所有金额隐藏为 ••••••，轻点即可临时查看；可选云端 AI 密钥由 Apple 硬件钥匙串加密保护。</span>
             </p>
           </article>
           <article class="utility-card">

@@ -122,19 +122,20 @@ a:hover {
   display: none !important;
 }
 
-/* Tier 1: Slim 44px Apple Global Nav */
-.global-nav {
-  background: var(--nav-global);
+/* Single Unified Sticky 52px Frosted Header */
+.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  height: 52px;
+  background: var(--nav-sub);
   backdrop-filter: saturate(180%) blur(20px);
   -webkit-backdrop-filter: saturate(180%) blur(20px);
-  border-bottom: 1px solid var(--hairline-soft);
-  height: 44px;
-  position: relative;
-  z-index: 60;
+  border-bottom: 1px solid var(--hairline);
 }
 
-.global-nav-inner {
-  max-width: 1024px;
+.site-nav-inner {
+  max-width: 1080px;
   height: 100%;
   margin: 0 auto;
   padding: 0 22px;
@@ -147,11 +148,13 @@ a:hover {
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 9px;
   color: var(--ink);
-  font-size: 14px;
+  font-family: "SF Pro Display", -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+  font-size: 18px;
   font-weight: 600;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
+  flex-shrink: 0;
 }
 
 .brand:hover {
@@ -159,28 +162,29 @@ a:hover {
 }
 
 .brand img {
-  width: 22px;
-  height: 22px;
-  border-radius: 5px;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
   border: 1px solid var(--hairline);
 }
 
-.global-links {
+.site-links {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 22px;
 }
 
-.global-links a {
+.site-links a {
   color: var(--ink-secondary);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 400;
   letter-spacing: -0.01em;
   transition: color 0.15s ease;
+  white-space: nowrap;
 }
 
-.global-links a:hover,
-.global-links a.active {
+.site-links a:hover,
+.site-links a.active {
   color: var(--ink);
   text-decoration: none;
 }
@@ -189,6 +193,7 @@ a:hover {
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  flex-shrink: 0;
 }
 
 .utility-btn {
@@ -199,7 +204,7 @@ a:hover {
   font-family: inherit;
   font-size: 12px;
   font-weight: 500;
-  padding: 4px 10px;
+  padding: 5px 10px;
   border-radius: var(--radius-pill);
   cursor: pointer;
   transition: border-color 0.15s ease, color 0.15s ease;
@@ -208,54 +213,6 @@ a:hover {
 .utility-btn:hover {
   border-color: var(--action);
   color: var(--action);
-}
-
-/* Tier 2: Sticky 52px Frosted Product Sub-Nav */
-.sub-nav {
-  position: sticky;
-  top: 0;
-  z-index: 55;
-  height: 52px;
-  background: var(--nav-sub);
-  backdrop-filter: saturate(180%) blur(20px);
-  -webkit-backdrop-filter: saturate(180%) blur(20px);
-  border-bottom: 1px solid var(--hairline);
-}
-
-.sub-nav-inner {
-  max-width: 1024px;
-  height: 100%;
-  margin: 0 auto;
-  padding: 0 22px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-}
-
-.sub-nav-title {
-  font-family: "SF Pro Display", -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
-  font-size: 21px;
-  font-weight: 600;
-  letter-spacing: 0.01em;
-  color: var(--ink);
-}
-
-.sub-nav-links {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-}
-
-.sub-nav-links a {
-  font-size: 12px;
-  font-weight: 400;
-  color: var(--ink-secondary);
-}
-
-.sub-nav-links a:hover {
-  color: var(--action);
-  text-decoration: none;
 }
 
 /* Apple Button Grammar (Single Action Blue Pill + Outlined Pill + Official App Store Pill) */
@@ -822,7 +779,7 @@ a:hover {
 
 /* Responsive */
 @media (max-width: 900px) {
-  .sub-nav-links {
+  .site-links {
     display: none;
   }
 
@@ -853,7 +810,7 @@ a:hover {
 }
 
 @media (max-width: 560px) {
-  .global-links {
-    gap: 12px;
+  .site-nav-inner {
+    padding: 0 14px;
   }
 }

@@ -3,18 +3,44 @@
   // const APP_STORE_URL = "https://apps.apple.com/app/idXXXXXXXXXX";
   const APP_STORE_URL = "";
 
-  const LANG_KEY = "flow.site.lang";
-  const THEME_KEY = "flow.site.theme";
+  const LANG_KEY = "flow.site.lang.manual";
+  const THEME_KEY = "flow.site.theme.manual";
   const mediaDark = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
 
-  function resolveInitialLang() {
+  function detectLanguageFromClient() {
+    // 1. Explicit URL parameter (?lang=zh or ?lang=en)
     const params = new URLSearchParams(window.location.search);
     const q = (params.get("lang") || "").toLowerCase();
     if (q.startsWith("zh")) return "zh";
     if (q.startsWith("en")) return "en";
-    const saved = localStorage.getItem(LANG_KEY);
-    if (saved === "zh" || saved === "en") return saved;
-    return (navigator.language || "").toLowerCase().startsWith("zh") ? "zh" : "en";
+
+    // 2. Explicit manual override saved only when user clicked the toggle button
+    const manual = localStorage.getItem(LANG_KEY);
+    if (manual === "zh" || manual === "en") return manual;
+
+    // 3. Automatic detection from User-Agent & Browser Language preferences
+    const ua = navigator.userAgent || "";
+    const uaLower = ua.toLowerCase();
+    if (/\bzh(?:[-_](?:cn|hans|sg|tw|hk|hant))?\b/.test(uaLower) || /language\/zh/i.test(ua)) {
+      return "zh";
+    }
+
+    const langs = Array.isArray(navigator.languages) && navigator.languages.length
+      ? navigator.languages
+      : [navigator.language || navigator.userLanguage || "en"];
+
+    for (let i = 0; i < langs.length; i++) {
+      const code = String(langs[i] || "").toLowerCase();
+      if (code.startsWith("zh")) return "zh";
+      if (code.startsWith("en")) return "en";
+    }
+
+    // Fallback for Chinese in-app WebViews (WeChat, QQ, Weibo, Xiaohongshu) whose UA omits locale
+    if (/micromessenger|mqqbrowser|weibo|xiaohongshu|discover\//i.test(ua)) {
+      return "zh";
+    }
+
+    return "en";
   }
 
   function currentLang() {
@@ -44,23 +70,25 @@
     });
   }
 
-  function applyLang(lang) {
+  function applyLang(lang, persistManual) {
     document.documentElement.classList.remove("lang-en", "lang-zh");
     document.documentElement.classList.add(lang === "zh" ? "lang-zh" : "lang-en");
     document.documentElement.lang = lang === "zh" ? "zh-Hans" : "en";
-    localStorage.setItem(LANG_KEY, lang);
+    if (persistManual) {
+      localStorage.setItem(LANG_KEY, lang);
+    }
     const btn = document.getElementById("lang-toggle");
     if (btn) btn.textContent = lang === "zh" ? "English" : "简体中文";
     syncThemeAndLangImages();
   }
 
-  function applyTheme(theme) {
+  function applyTheme(theme, persistManual) {
     if (theme === "dark" || theme === "light") {
       document.documentElement.setAttribute("data-theme", theme);
-      localStorage.setItem(THEME_KEY, theme);
+      if (persistManual) localStorage.setItem(THEME_KEY, theme);
     } else {
       document.documentElement.removeAttribute("data-theme");
-      localStorage.removeItem(THEME_KEY);
+      if (persistManual) localStorage.removeItem(THEME_KEY);
     }
     const btn = document.getElementById("theme-toggle");
     if (btn) {
@@ -99,33 +127,33 @@
     }
   }
 
-  applyLang(resolveInitialLang());
-  applyTheme(localStorage.getItem(THEME_KEY));
+  applyLang(detectLanguageFromClient(), false);
+  applyTheme(localStorage.getItem(THEME_KEY), false);
 
   if (mediaDark && mediaDark.addEventListener) {
     mediaDark.addEventListener("change", function () {
       if (!localStorage.getItem(THEME_KEY)) {
-        applyTheme(null);
+        applyTheme(null, false);
       }
     });
   }
 
   window.addEventListener("DOMContentLoaded", function () {
-    applyLang(resolveInitialLang());
-    applyTheme(localStorage.getItem(THEME_KEY));
+    applyLang(detectLanguageFromClient(), false);
+    applyTheme(localStorage.getItem(THEME_KEY), false);
     wireAppStoreButtons();
 
     const langBtn = document.getElementById("lang-toggle");
     if (langBtn) {
       langBtn.addEventListener("click", function () {
-        applyLang(currentLang() === "zh" ? "en" : "zh");
+        applyLang(currentLang() === "zh" ? "en" : "zh", true);
       });
     }
 
     const themeBtn = document.getElementById("theme-toggle");
     if (themeBtn) {
       themeBtn.addEventListener("click", function () {
-        applyTheme(effectiveTheme() === "dark" ? "light" : "dark");
+        applyTheme(effectiveTheme() === "dark" ? "light" : "dark", true);
       });
     }
   });
